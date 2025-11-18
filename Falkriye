@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D0D0D">
+    <title>Falkriye - Streetwear Fashion</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    
+    <style>
+        :root {
+            --primary: #0D0D0D;
+            --secondary: #F7F7F7;
+            --text: #4D4D4D;
+            --accent: #D6C7B3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--secondary);
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--secondary) !important;
+            letter-spacing: 2px;
+        }
+        
+        .nav-link {
+            color: var(--secondary) !important;
+            margin: 0 0.5rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: var(--accent);
+            color: var(--primary);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+            color: var(--secondary);
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            border: none;
+            color: var(--primary);
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c4b5a0;
+            transform: translateY(-2px);
+        }
+        
+        /* Flash Sale Banner */
+        .flash-sale {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background-color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        .filter-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .filter-btn {
+            background-color: var(--secondary);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary);
+            color: var(--secondary);
+        }
+        
+        /* Product Card */
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .product-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-cart {
+            flex: 1;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            padding: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-cart:hover {
+            background-color: #1a1a1a;
+        }
+        
+        .btn-wishlist {
+            background-color: var(--secondary);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 15px;
+            transition: all 0.3s;
+        }
+        
+        .btn-wishlist.active,
+        .btn-wishlist:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        /* Lookbook Section */
+        .lookbook-section {
+            background-color: white;
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+        
+        .lookbook-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+        
+        .lookbook-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .lookbook-card:hover .lookbook-img {
+            transform: scale(1.1);
+        }
+        
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem;
+            color: white;
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 0;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+        }
+        
+        .product-detail-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+        
+        .size-btn {
+            border: 2px solid var(--primary);
+            background-color: white;
+            color: var(--primary);
+            padding: 10px 20px;
+            margin: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .size-btn.active,
+        .size-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            transition: right 0.3s;
+            z-index: 1050;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-item {
+            display: flex;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+        
+        .cart-total {
+            padding: 1.5rem;
+            background-color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* Snackbar */
+        .snackbar {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            z-index: 2000;
+            transition: bottom 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .snackbar.show {
+            bottom: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .product-img,
+            .product-detail-img {
+                height: 250px;
+            }
+        }
+        
+        .section-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .color-option.active {
+            border-color: var(--primary);
+            border-width: 3px;
+        }
+        
+        .stock-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .stock-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .stock-low {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .stock-out {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">FALKRIYE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#products">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lookbook">Lookbook</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="toggleWishlist()">
+                        <i class="bi bi-heart-fill"></i> Wishlist <span class="cart-badge" id="wishlist-count">0</span>
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="toggleCart()">
+                        <i class="bi bi-cart-fill"></i> Keranjang <span class="cart-badge" id="cart-count">0</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Sale Banner -->
+    <div class="flash-sale">
+        <i class="bi bi-lightning-fill"></i> FLASH SALE! Diskon hingga 50% untuk produk pilihan! <i class="bi bi-lightning-fill"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-animate="fadeIn">DEFINE YOUR STYLE</h1>
+            <p data-animate="fadeIn">Premium Streetwear untuk Generasi Berani</p>
+            <button class="btn btn-primary" data-animate="fadeIn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                BELANJA SEKARANG
+            </button>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <div class="container">
+        <div class="filter-section">
+            <h5 class="filter-title">Filter Produk</h5>
+            <div class="mb-3">
+                <strong>Kategori:</strong><br>
+                <button class="filter-btn active" onclick="filterCategory('all')">Semua</button>
+                <button class="filter-btn" onclick="filterCategory('tshirt')">T-Shirt</button>
+                <button class="filter-btn" onclick="filterCategory('hoodie')">Hoodie</button>
+                <button class="filter-btn" onclick="filterCategory('jacket')">Jacket</button>
+                <button class="filter-btn" onclick="filterCategory('cargo')">Cargo</button>
+                <button class="filter-btn" onclick="filterCategory('totebag')">Tote Bag</button>
+                <button class="filter-btn" onclick="filterCategory('accessories')">Accessories</button>
+            </div>
+            <div class="mb-3">
+                <strong>Urutkan:</strong><br>
+                <button class="filter-btn" onclick="sortProducts('lowest')">Harga Terendah</button>
+                <button class="filter-btn" onclick="sortProducts('highest')">Harga Tertinggi</button>
+                <button class="filter-btn" onclick="sortProducts('newest')">Terbaru</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section id="products" class="container">
+        <h2 class="section-title">KOLEKSI TERBARU</h2>
+        <div class="row" id="product-list"></div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section id="lookbook" class="lookbook-section">
+        <div class="container">
+            <h2 class="section-title">STYLE INSPIRATION</h2>
+            <div class="row" id="lookbook-list"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="footer-title">FALKRIYE</h5>
+                    <p>Premium streetwear untuk generasi berani. Ekspresikan kepribadianmu dengan style yang unik.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">KONTAK</h5>
+                    <p><i class="bi bi-envelope"></i> info@falkriye.com</p>
+                    <p><i class="bi bi-instagram"></i> @falkriye.official</p>
+                    <p><i class="bi bi-whatsapp"></i> +62 812-3456-7890</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">BANTUAN</h5>
+                    <a href="#" class="footer-link">Cara Pemesanan</a>
+                    <a href="#" class="footer-link">Kebijakan Pengembalian</a>
+                    <a href="#" class="footer-link">Size Guide</a>
+                    <a href="#" class="footer-link">FAQ</a>
+                </div>
+            </div>
+            <hr style="border-color: #333; margin: 2rem 0;">
+            <p class="text-center">&copy; 2024 Falkriye. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h5>KERANJANG BELANJA</h5>
+            <button class="btn btn-sm btn-light" onclick="toggleCart()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            Total: <span id="cart-total">Rp 0</span>
+        </div>
+        <div class="p-3">
+            <button class="btn btn-primary w-100 mb-2" onclick="checkout()">
+                CHECKOUT
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-product-name"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div id="product-images"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 id="modal-product-price" class="product-price"></h3>
+                            <p id="modal-product-desc"></p>
+                            <div class="mb-3">
+                                <strong>Stok:</strong> <span id="modal-product-stock"></span>
+                            </div>
+                            <div class="mb-3">
+                                <strong>Ukuran:</strong><br>
+                                <div id="size-options"></div>
+                            </div>
+                            <div class="mb-3">
+                                <strong>Warna:</strong><br>
+                                <div id="color-options" class="d-flex"></div>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="addToCartFromModal()">
+                                <i class="bi bi-cart-plus"></i> TAMBAH KE KERANJANG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">CHECKOUT</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Nama Lengkap</strong></label>
+                        <input type="text" class="form-control" id="customer-name" placeholder="Nama Anda">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><strong>No. WhatsApp</strong></label>
+                        <input type="tel" class="form-control" id="customer-phone" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Alamat Lengkap</strong></label>
+                        <textarea class="form-control" id="customer-address" rows="3" placeholder="Alamat pengiriman"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Pilih Ekspedisi</strong></label>
+                        <select class="form-select" id="shipping-method">
+                            <option value="jne">JNE - Rp 15.000</option>
+                            <option value="jnt">J&T - Rp 12.000</option>
+                            <option value="sicepat">SiCepat - Rp 13.000</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Metode Pembayaran</strong></label>
+                        <select class="form-select" id="payment-method">
+                            <option value="dana">DANA</option>
+                            <option value="ovo">OVO</option>
+                            <option value="gopay">GoPay</option>
+                            <option value="transfer">Transfer Bank</option>
+                            <option value="qris">QRIS</option>
+                        </select>
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Total Pembayaran:</strong> <span id="checkout-total">Rp 0</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="processOrder()">Proses Pesanan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">WISHLIST SAYA</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" id="wishlist-items"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Snackbar -->
+    <div class="snackbar" id="snackbar"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Data Produk
+        const products = [
+            {
+                id: 1,
+                name: 'Essential Black Tee',
+                category: 'tshirt',
+                price: 150000,
+                images: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800', 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800'],
+                sizes: ['S', 'M', 'L', 'XL'],
+                colors: ['#000000', '#FFFFFF', '#808080'],
+                stock: 25,
+                desc: 'T-shirt premium dengan bahan cotton combed 30s yang nyaman dan breathable. Perfect untuk daily wear.'
+            },
+            {
+                id: 2,
+                name: 'Oversized Hoodie Grey',
+                category: 'hoodie',
+                price: 350000,
+                images: ['https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800', 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800'],
+                sizes: ['M', 'L', 'XL'],
+                colors: ['#808080', '#000000', '#D6C7B3'],
+                stock: 15,
+                desc: 'Hoodie oversized dengan bahan fleece premium. Cocok untuk cuaca dingin dan tampil stylish.'
+            },
+            {
+                id: 3,
+                name: 'Bomber Jacket Black',
+                category: 'jacket',
+                price: 550000,
+                images: ['https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800', 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800'],
+                sizes: ['M', 'L', 'XL', 'XXL'],
+                colors: ['#000000', '#2F4F4F'],
+                stock: 8,
+                desc: 'Bomber jacket dengan detail premium dan fit sempurna. Must have item untuk streetwear enthusiast.'
+            },
+            {
+                id: 4,
+                name: 'Cargo Pants Khaki',
+                category: 'cargo',
+                price: 280000,
+                images: ['https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800', 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800'],
+                sizes: ['28', '30', '32', '34'],
+                colors: ['#C3B091', '#000000', '#556B2F'],
+                stock: 20,
+                desc: 'Cargo pants dengan banyak kantong fungsional. Material berkualitas dan desain modern.'
+            },
+            {
+                id: 5,
+                name: 'Canvas Tote Bag',
+                category: 'totebag',
+                price: 120000,
+                images: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800'],
+                sizes: ['One Size'],
+                colors: ['#F5F5DC', '#000000'],
+                stock: 30,
+                desc: 'Tote bag canvas dengan logo emboss. Spacious dan perfect untuk daily activities.'
+            },
+            {
+                id: 6,
+                name: 'Beanie Hat Black',
+                category: 'accessories',
+                price: 85000,
+                images: ['https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=800'],
+                sizes: ['Free Size'],
+                colors: ['#000000', '#808080', '#2F4F4F'],
+                stock: 40,
+                desc: 'Beanie rajut premium untuk melengkapi outfit streetwear kamu.'
+            },
+            {
+                id: 7,
+                name: 'Graphic Tee White',
+                category: 'tshirt',
+                price: 165000,
+                images: ['https://images.unsplash.com/photo-1503341338985-b00525c1b39c?w=800'],
+                sizes: ['S', 'M', 'L', 'XL'],
+                colors: ['#FFFFFF', '#000000'],
+                stock: 18,
+                desc: 'T-shirt dengan graphic print eksklusif. Limited edition design.'
+            },
+            {
+                id: 8,
+                name: 'Zip Hoodie Navy',
+                category: 'hoodie',
+                price: 375000,
+                images: ['https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800'],
+                sizes: ['M', 'L', 'XL'],
+                colors: ['#000080', '#000000'],
+                stock: 12,
+                desc: 'Zip hoodie dengan kualitas jahitan terbaik. Comfortable fit untuk semua aktivitas.'
+            }
+        ];
+
+        // Data Lookbook
+        const lookbooks = [
+            {
+                id: 1,
+                title: 'Urban Minimalist',
+                image: 'https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?w=800',
+                desc: 'Essential Black Tee + Cargo Pants + Beanie'
+            },
+            {
+                id: 2,
+                title: 'Street Classic',
+                image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800',
+                desc: 'Oversized Hoodie + Black Jeans + Sneakers'
+            },
+            {
+                id: 3,
+                title: 'Layered Style',
+                image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800',
+                desc: 'Bomber Jacket + Graphic Tee + Cargo Pants'
+            },
+            {
+                id: 4,
+                title: 'Casual Comfort',
+                image: 'https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=800',
+                desc: 'Zip Hoodie + Essential Tee + Tote Bag'
+            }
+        ];
+
+        // State Management
+        let cart = [];
+        let wishlist = [];
+        let currentProduct = null;
+        let selectedSize = null;
+        let selectedColor = null;
+        let filteredProducts = [...products];
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            renderLookbook();
+            loadFromStorage();
+            animateOnScroll();
+            
+            // Register Service Worker
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register(createServiceWorker())
+                    .then(() => console.log('Service Worker Registered'))
+                    .catch(err => console.log('SW Error:', err));
+            }
+            
+            // Create Manifest
+            createManifest();
+        });
+
+        // Render Products
+        function renderProducts() {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = '';
+            
+            filteredProducts.forEach((product, index) => {
+                const stockClass = product.stock > 15 ? 'stock-available' : product.stock > 5 ? 'stock-low' : 'stock-out';
+                const stockText = product.stock > 15 ? `Stok: ${product.stock}` : product.stock > 5 ? 'Stok Terbatas' : 'Stok Habis';
+                
+                const isWishlisted = wishlist.some(item => item.id === product.id);
+                
+                const productCard = `
+                    <div class="col-md-6 col-lg-3" data-animate="fadeInUp" style="animation-delay: ${index * 0.1}s">
+                        <div class="product-card">
+                            <img src="${product.images[0]}" alt="${product.name}" class="product-img" onclick="showProductDetail(${product.id})">
+                            <div class="product-info">
+                                <div class="product-name">${product.name}</div>
+                                <div class="product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                                <div class="mb-2">
+                                    <span class="stock-badge ${stockClass}">${stockText}</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-cart" onclick="quickAddToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                        <i class="bi bi-cart-plus"></i> Tambah
+                                    </button>
+                                    <button class="btn btn-wishlist ${isWishlisted ? 'active' : ''}" onclick="toggleWishlistItem(${product.id})">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productList.innerHTML += productCard;
+            });
+        }
+
+        // Render Lookbook
+        function renderLookbook() {
+            const lookbookList = document.getElementById('lookbook-list');
+            lookbookList.innerHTML = '';
+            
+            lookbooks.forEach((look, index) => {
+                const lookCard = `
+                    <div class="col-md-6 col-lg-3" data-animate="fadeInUp" style="animation-delay: ${index * 0.1}s">
+                        <div class="lookbook-card">
+                            <img src="${look.image}" alt="${look.title}" class="lookbook-img">
+                            <div class="lookbook-overlay">
+                                <h5>${look.title}</h5>
+                                <p>${look.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                lookbookList.innerHTML += lookCard;
+            });
+        }
+
+        // Show Product Detail
+        function showProductDetail(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            if (!currentProduct) return;
+            
+            document.getElementById('modal-product-name').textContent = currentProduct.name;
+            document.getElementById('modal-product-price').textContent = `Rp ${currentProduct.price.toLocaleString('id-ID')}`;
+            document.getElementById('modal-product-desc').textContent = currentProduct.desc;
+            
+            const stockClass = currentProduct.stock > 15 ? 'stock-available' : currentProduct.stock > 5 ? 'stock-low' : 'stock-out';
+            const stockText = currentProduct.stock > 15 ? `${currentProduct.stock} unit tersedia` : currentProduct.stock > 5 ? 'Stok terbatas!' : 'Stok habis';
+            document.getElementById('modal-product-stock').innerHTML = `<span class="stock-badge ${stockClass}">${stockText}</span>`;
+            
+            // Images
+            const imagesHtml = currentProduct.images.map(img => 
+                `<img src="${img}" alt="${currentProduct.name}" class="product-detail-img">`
+            ).join('');
+            document.getElementById('product-images').innerHTML = imagesHtml;
+            
+            // Sizes
+            const sizesHtml = currentProduct.sizes.map(size => 
+                `<button class="size-btn" onclick="selectSize('${size}')">${size}</button>`
+            ).join('');
+            document.getElementById('size-options').innerHTML = sizesHtml;
+            
+            // Colors
+            const colorsHtml = currentProduct.colors.map(color => 
+                `<div class="color-option" style="background-color: ${color}" onclick="selectColor('${color}')"></div>`
+            ).join('');
+            document.getElementById('color-options').innerHTML = colorsHtml;
+            
+            selectedSize = currentProduct.sizes[0];
+            selectedColor = currentProduct.colors[0];
+            
+            const modal = new bootstrap.Modal(document.getElementById('productModal'));
+            modal.show();
+        }
+
+        // Select Size
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === size) btn.classList.add('active');
+            });
+        }
+
+        // Select Color
+        function selectColor(color) {
+            selectedColor = color;
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.style.backgroundColor === color || rgbToHex(opt.style.backgroundColor) === color) {
+                    opt.classList.add('active');
+                }
+            });
+        }
+
+        // RGB to Hex converter
+        function rgbToHex(rgb) {
+            const result = rgb.match(/\d+/g);
+            if (!result) return rgb;
+            return '#' + result.map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
+        }
+
+        // Quick Add to Cart
+        function quickAddToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stock === 0) return;
+            
+            const cartItem = {
+                ...product,
+                quantity: 1,
+                selectedSize: product.sizes[0],
+                selectedColor: product.colors[0]
+            };
+            
+            const existingItem = cart.find(item => 
+                item.id === productId && 
+                item.selectedSize === cartItem.selectedSize && 
+                item.selectedColor === cartItem.selectedColor
+            );
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            updateCart();
+            saveToStorage();
+            showSnackbar(`${product.name} ditambahkan ke keranjang!`);
+        }
+
+        // Add to Cart from Modal
+        function addToCartFromModal() {
+            if (!currentProduct || currentProduct.stock === 0) return;
+            
+            const cartItem = {
+                ...currentProduct,
+                quantity: 1,
+                selectedSize: selectedSize,
+                selectedColor: selectedColor
+            };
+            
+            const existingItem = cart.find(item => 
+                item.id === currentProduct.id && 
+                item.selectedSize === selectedSize && 
+                item.selectedColor === selectedColor
+            );
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push(cartItem);
+            }
+            
+            updateCart();
+            saveToStorage();
+            showSnackbar(`${currentProduct.name} ditambahkan ke keranjang!`);
+            
+            bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+        }
+
+        // Update Cart Display
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center p-4">Keranjang kosong</p>';
+                cartTotal.textContent = 'Rp 0';
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                return `
+                    <div class="cart-item">
+                        <img src="${item.images[0]}" alt="${item.name}" class="cart-item-img">
+                        <div class="flex-grow-1">
+                            <div style="font-weight: 600;">${item.name}</div>
+                            <div style="font-size: 0.9rem; color: #888;">
+                                ${item.selectedSize} | ${item.selectedColor}
+                            </div>
+                            <div style="color: var(--accent); font-weight: 600;">
+                                Rp ${item.price.toLocaleString('id-ID')}
+                            </div>
+                            <div class="mt-2">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, '${item.selectedSize}', '${item.selectedColor}', -1)">-</button>
+                                <span class="mx-2">${item.quantity}</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, '${item.selectedSize}', '${item.selectedColor}', 1)">+</button>
+                                <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFromCart(${item.id}, '${item.selectedSize}', '${item.selectedColor}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, size, color, change) {
+            const item = cart.find(i => i.id === productId && i.selectedSize === size && i.selectedColor === color);
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId, size, color);
+                return;
+            }
+            
+            updateCart();
+            saveToStorage();
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId, size, color) {
+            cart = cart.filter(item => !(item.id === productId && item.selectedSize === size && item.selectedColor === color));
+            updateCart();
+            saveToStorage();
+            showSnackbar('Produk dihapus dari keranjang');
+        }
+
+        // Toggle Cart Sidebar
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                showSnackbar('Keranjang masih kosong!');
+                return;
+            }
+            
+            toggleCart();
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('checkout-total').textContent = `Rp ${(total + 15000).toLocaleString('id-ID')}`;
+            
+            const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+            modal.show();
+        }
+
+        // Process Order
+        function processOrder() {
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+            const shipping = document.getElementById('shipping-method').value;
+            const payment = document.getElementById('payment-method').value;
+            
+            if (!name || !phone || !address) {
+                showSnackbar('Mohon lengkapi semua data!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 15000;
+            
+            let message = `*PESANAN BARU FALKRIYE*%0A%0A`;
+            message += `Nama: ${name}%0A`;
+            message += `No. HP: ${phone}%0A`;
+            message += `Alamat: ${address}%0A`;
+            message += `Ekspedisi: ${shipping.toUpperCase()}%0A`;
+            message += `Pembayaran: ${payment.toUpperCase()}%0A%0A`;
+            message += `*DETAIL PESANAN:*%0A`;
+            
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.selectedSize}, ${item.selectedColor}) x${item.quantity} = Rp ${(item.price * item.quantity).toLocaleString('id-ID')}%0A`;
+            });
+            
+            message += `%0A*TOTAL: Rp ${total.toLocaleString('id-ID')}*`;
+            
+            window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+            
+            cart = [];
+            updateCart();
+            saveToStorage();
+            
+            bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+            showSnackbar('Pesanan berhasil! Anda akan dihubungi via WhatsApp.');
+        }
+
+        // Wishlist Functions
+        function toggleWishlistItem(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const index = wishlist.findIndex(item => item.id === productId);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showSnackbar(`${product.name} dihapus dari wishlist`);
+            } else {
+                wishlist.push(product);
+                showSnackbar(`${product.name} ditambahkan ke wishlist!`);
+            }
+            
+            updateWishlistCount();
+            saveToStorage();
+            renderProducts();
+        }
+
+        function toggleWishlist() {
+            renderWishlistModal();
+            const modal = new bootstrap.Modal(document.getElementById('wishlistModal'));
+            modal.show();
+        }
+
+        function renderWishlistModal() {
+            const wishlistItems = document.getElementById('wishlist-items');
+            
+            if (wishlist.length === 0) {
+                wishlistItems.innerHTML = '<div class="col-12"><p class="text-center p-4">Wishlist kosong</p></div>';
+                return;
+            }
+            
+            wishlistItems.innerHTML = wishlist.map(product => `
+                <div class="col-md-4 mb-3">
+                    <div class="product-card">
+                        <img src="${product.images[0]}" alt="${product.name}" class="product-img" onclick="showProductDetail(${product.id})">
+                        <div class="product-info">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
+                            <button class="btn btn-cart w-100 mt-2" onclick="quickAddToCart(${product.id})">
+                                <i class="bi bi-cart-plus"></i> Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateWishlistCount() {
+            document.getElementById('wishlist-count').textContent = wishlist.length;
+        }
+
+        // Filter Functions
+        function filterCategory(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            
+            renderProducts();
+        }
+
+        function sortProducts(type) {
+            if (type === 'lowest') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (type === 'highest') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (type === 'newest') {
+                filteredProducts.sort((a, b) => b.id - a.id);
+            }
+            
+            renderProducts();
+        }
+
+        // Snackbar
+        function showSnackbar(message) {
+            const snackbar = document.getElementById('snackbar');
+            snackbar.textContent = message;
+            snackbar.classList.add('show');
+            
+            setTimeout(() => {
+                snackbar.classList.remove('show');
+            }, 3000);
+        }
+
+        // Storage Functions
+        function saveToStorage() {
+            localStorage.setItem('falkriye_cart', JSON.stringify(cart));
+            localStorage.setItem('falkriye_wishlist', JSON.stringify(wishlist));
+        }
+
+        function loadFromStorage() {
+            const savedCart = localStorage.getItem('falkriye_cart');
+            const savedWishlist = localStorage.getItem('falkriye_wishlist');
+            
+            if (savedCart) cart = JSON.parse(savedCart);
+            if (savedWishlist) wishlist = JSON.parse(savedWishlist);
+            
+            updateCart();
+            updateWishlistCount();
+        }
+
+        // Animations
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuad'
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('[data-animate]').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Service Worker
+        function createServiceWorker() {
+            const swCode = `
+                self.addEventListener('install', (event) => {
+                    event.waitUntil(
+                        caches.open('falkriye-v1').then((cache) => {
+                            return cache.addAll([
+                                '/',
+                                '/index.html'
+                            ]);
+                        })
+                    );
+                });
+
+                self.addEventListener('fetch', (event) => {
+                    event.respondWith(
+                        caches.match(event.request).then((response) => {
+                            return response || fetch(event.request);
+                        })
+                    );
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            return URL.createObjectURL(blob);
+        }
+
+        // Manifest
+        function createManifest() {
+            const manifest = {
+                name: 'Falkriye - Streetwear Fashion',
+                short_name: 'Falkriye',
+                description: 'Premium streetwear untuk generasi berani',
+                start_url: '/',
+                display: 'standalone',
+                background_color: '#0D0D0D',
+                theme_color: '#0D0D0D',
+                icons: [
+                    {
+                        src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect fill="%230D0D0D" width="512" height="512"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="200" font-weight="bold" fill="%23D6C7B3">F</text></svg>',
+                        sizes: '512x512',
+                        type: 'image/svg+xml'
+                    }
+                ]
+            };
+            
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            document.getElementById('manifest-placeholder').setAttribute('href', url);
+        }
+
+        // Notification Permission (untuk fitur future)
+        if ('Notification' in window && Notification.permission === 'default') {
+            setTimeout(() => {
+                Notification.requestPermission();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
